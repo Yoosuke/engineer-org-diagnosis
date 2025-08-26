@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>お申し込みありがとうございます | エンジニア組織診断 | TheWaggle</title>
+    <meta name="description" content="診断申し込みを受け付けました。24時間以内に診断質問票をお送りします。">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Google Analytics (GA4) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-XXXXXXXXXX');
+        
+        // Track diagnosis request completion
+        gtag('event', 'form_submit', {
+            'event_category': 'conversion',
+            'event_label': 'diagnosis_request_completed',
+            'value': 1
+        });
+    </script>
+    
+    <style>
+        .thank-you {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(180deg, #f8f9ff 0%, #ffffff 100%);
+            padding: 40px 20px;
+        }
+        
+        .thank-you-card {
+            background: white;
+            border-radius: 16px;
+            padding: 48px;
+            max-width: 700px;
+            width: 100%;
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.15);
+            text-align: center;
+        }
+        
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 32px;
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: successPulse 2s infinite;
+        }
+        
+        @keyframes successPulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4);
+            }
+            70% {
+                box-shadow: 0 0 0 20px rgba(34, 197, 94, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+            }
+        }
+        
+        .thank-you-title {
+            color: #1a1a1a;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+        
+        .thank-you-message {
+            color: #4a5568;
+            font-size: 1.125rem;
+            line-height: 1.8;
+            margin-bottom: 32px;
+        }
+        
+        .next-steps {
+            background: linear-gradient(135deg, #f8f9ff 0%, #f0f4ff 100%);
+            border-radius: 12px;
+            padding: 32px;
+            margin: 32px 0;
+            text-align: left;
+        }
+        
+        .next-steps h3 {
+            color: #2c3e50;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 32px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 8px;
+            bottom: 8px;
+            width: 2px;
+            background: #667eea;
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 24px;
+            padding-bottom: 24px;
+        }
+        
+        .timeline-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -28px;
+            top: 4px;
+            width: 16px;
+            height: 16px;
+            background: white;
+            border: 3px solid #667eea;
+            border-radius: 50%;
+        }
+        
+        .timeline-item.active::before {
+            background: #667eea;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(102, 126, 234, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(102, 126, 234, 0);
+            }
+        }
+        
+        .timeline-time {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #667eea;
+            color: white;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .timeline-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 4px;
+        }
+        
+        .timeline-description {
+            color: #6b7280;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        .bonus-box {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 32px;
+        }
+        
+        .bonus-box h4 {
+            color: #92400e;
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        
+        .bonus-box ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .bonus-box li {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 8px;
+            color: #92400e;
+            font-size: 0.95rem;
+        }
+        
+        .bonus-box li::before {
+            content: '🎁';
+            position: absolute;
+            left: 0;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 32px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+        
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.2);
+        }
+        
+        .share-section {
+            margin-top: 48px;
+            padding-top: 32px;
+            border-top: 1px solid #e5e7eb;
+        }
+        
+        .share-section h4 {
+            color: #2c3e50;
+            font-size: 1rem;
+            margin-bottom: 16px;
+        }
+        
+        .share-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+        
+        .share-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+        
+        .share-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .share-btn.twitter {
+            background: #1da1f2;
+            color: white;
+        }
+        
+        .share-btn.linkedin {
+            background: #0077b5;
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .thank-you-card {
+                padding: 32px 24px;
+            }
+            
+            .thank-you-title {
+                font-size: 2rem;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="thank-you">
+        <div class="thank-you-card">
+            <div class="success-icon">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3">
+                    <path d="M5 13l4 4L19 7"/>
+                </svg>
+            </div>
+            
+            <h1 class="thank-you-title">申し込み完了！</h1>
+            
+            <p class="thank-you-message">
+                <strong>無料診断モニターへのお申し込みありがとうございます。</strong><br>
+                24時間以内に診断質問票をメールでお送りします。
+            </p>
+            
+            <div class="next-steps">
+                <h3>
+                    <span>📋</span>
+                    今後の流れ
+                </h3>
+                <div class="timeline">
+                    <div class="timeline-item active">
+                        <div class="timeline-time">完了</div>
+                        <div class="timeline-title">お申し込み受付</div>
+                        <div class="timeline-description">モニター参加を受け付けました</div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-time">24時間以内</div>
+                        <div class="timeline-title">診断質問票の送付</div>
+                        <div class="timeline-description">5つの質問（所要時間3分）をメールでお送りします</div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-time">回答後48時間以内</div>
+                        <div class="timeline-title">診断結果レポート</div>
+                        <div class="timeline-description">15ページの詳細分析レポートをお届け</div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-time">レポート送付時</div>
+                        <div class="timeline-title">無料相談の日程調整</div>
+                        <div class="timeline-description">30分のオンライン相談（5万円相当）の日程をご案内</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bonus-box">
+                <h4>🎯 モニター参加特典</h4>
+                <ul>
+                    <li>通常有料の詳細レポート（15ページ）が無料</li>
+                    <li>30分の無料コンサルティング（5万円相当）</li>
+                    <li>正式版リリース後も特別価格でご利用可能</li>
+                </ul>
+            </div>
+            
+            <div class="action-buttons">
+                <a href="https://calendly.com/thewaggle/intro" target="_blank" class="btn btn-primary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    相談日程を先に予約する
+                </a>
+                <a href="index.html" class="btn btn-secondary">
+                    ホームに戻る
+                </a>
+            </div>
+            
+            <div class="share-section">
+                <h4>組織改善に興味がある仲間にシェア</h4>
+                <div class="share-buttons">
+                    <a href="https://twitter.com/intent/tweet?text=エンジニア組織の課題を3分で診断！無料モニター募集中&url=https://yourdomain.github.io/engineer-org-diagnosis-lp/" target="_blank" class="share-btn twitter">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://yourdomain.github.io/engineer-org-diagnosis-lp/" target="_blank" class="share-btn linkedin">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/>
+                            <circle cx="4" cy="4" r="2"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Auto-save to localStorage for tracking
+        if (typeof(Storage) !== "undefined") {
+            const submissionData = {
+                timestamp: new Date().toISOString(),
+                type: 'diagnosis_request',
+                status: 'completed'
+            };
+            localStorage.setItem('diagnosis_submission', JSON.stringify(submissionData));
+        }
+        
+        // Track share button clicks
+        document.querySelectorAll('.share-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                if (typeof gtag !== 'undefined') {
+                    gtag('event', 'share', {
+                        'event_category': 'engagement',
+                        'event_label': this.classList.contains('twitter') ? 'twitter' : 'linkedin'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

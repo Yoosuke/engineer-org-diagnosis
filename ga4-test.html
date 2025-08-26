@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GA4トラッキングテストページ</title>
+    
+    <!-- Google Analytics (GA4) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-XXXXXXXXXX', {
+            'debug_mode': true  // デバッグモード有効
+        });
+    </script>
+    
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: #f5f5f5;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 5px;
+            font-size: 14px;
+        }
+        button:hover {
+            opacity: 0.9;
+        }
+        .log {
+            background: #f0f0f0;
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 10px;
+            font-family: monospace;
+            font-size: 12px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .status {
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+        }
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .code {
+            background: #f4f4f4;
+            padding: 10px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 12px;
+            margin: 10px 0;
+        }
+        .tall-content {
+            height: 2000px;
+            background: linear-gradient(to bottom, #f0f0f0, #e0e0e0);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 GA4トラッキングテストページ</h1>
+    
+    <div class="test-section">
+        <h2>測定ID確認</h2>
+        <p>現在の測定ID: <code id="measurementId">確認中...</code></p>
+        <div id="ga-status" class="status"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>1. 基本イベントテスト</h2>
+        <button onclick="testPageView()">page_view イベント送信</button>
+        <button onclick="testCustomEvent()">カスタムイベント送信</button>
+        <button onclick="testUserEngagement()">user_engagement 送信</button>
+        <div class="code">
+gtag('event', 'page_view', {
+    page_title: 'Test Page',
+    page_location: window.location.href
+});
+        </div>
+        <div id="basic-log" class="log"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>2. コンバージョンイベントテスト</h2>
+        <button onclick="testFormSubmit()">form_submit (コンバージョン)</button>
+        <button onclick="testDiagnosisRequest()">diagnosis_request_completed</button>
+        <button onclick="testCTAClick()">CTA クリック</button>
+        <div class="code">
+gtag('event', 'form_submit', {
+    'event_category': 'conversion',
+    'event_label': 'diagnosis_request_completed',
+    'value': 1
+});
+        </div>
+        <div id="conversion-log" class="log"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>3. エンゲージメントイベントテスト</h2>
+        <button onclick="testScrollDepth(25)">スクロール 25%</button>
+        <button onclick="testScrollDepth(50)">スクロール 50%</button>
+        <button onclick="testScrollDepth(75)">スクロール 75%</button>
+        <button onclick="testScrollDepth(90)">スクロール 90%</button>
+        <button onclick="testTimeOnPage()">滞在時間 (30秒)</button>
+        <div id="engagement-log" class="log"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>4. A/Bテストイベント</h2>
+        <button onclick="testABVariant('A')">バリアントA 設定</button>
+        <button onclick="testABVariant('B')">バリアントB 設定</button>
+        <button onclick="testExperimentImpression()">実験インプレッション</button>
+        <div id="ab-log" class="log"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>5. フォーム関連イベント</h2>
+        <form id="test-form" onsubmit="handleFormSubmit(event)">
+            <input type="text" id="test-name" placeholder="名前" onfocus="trackFieldFocus('name')" onblur="trackFieldComplete('name')">
+            <input type="email" id="test-email" placeholder="メール" onfocus="trackFieldFocus('email')" onblur="trackFieldComplete('email')">
+            <button type="submit">送信テスト</button>
+        </form>
+        <div id="form-log" class="log"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>6. スクロールテスト用コンテンツ</h2>
+        <p>下にスクロールしてスクロールイベントをテスト</p>
+        <div class="tall-content">
+            <p>長いコンテンツ...</p>
+            <p style="position: absolute; bottom: 20px;">ページ最下部</p>
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h2>7. リアルタイムデバッグ</h2>
+        <button onclick="checkGtagStatus()">gtag 状態確認</button>
+        <button onclick="viewDataLayer()">dataLayer 確認</button>
+        <button onclick="clearLogs()">ログクリア</button>
+        <div id="debug-log" class="log"></div>
+    </div>
+
+    <script>
+        // 測定ID取得
+        function getMeasurementId() {
+            const scripts = document.getElementsByTagName('script');
+            for(let script of scripts) {
+                if(script.src && script.src.includes('googletagmanager.com')) {
+                    const match = script.src.match(/id=(G-[A-Z0-9]+)/);
+                    if(match) return match[1];
+                }
+            }
+            return 'Not Found';
+        }
+        
+        // ページ読み込み時の確認
+        window.addEventListener('load', function() {
+            const measurementId = getMeasurementId();
+            document.getElementById('measurementId').textContent = measurementId;
+            
+            const statusEl = document.getElementById('ga-status');
+            if(typeof gtag === 'function') {
+                statusEl.className = 'status success';
+                statusEl.textContent = '✅ Google Analytics が正常にロードされています';
+            } else {
+                statusEl.className = 'status error';
+                statusEl.textContent = '❌ Google Analytics が検出されません';
+            }
+        });
+        
+        // ログ記録関数
+        function log(message, targetId = 'basic-log') {
+            const logEl = document.getElementById(targetId);
+            const timestamp = new Date().toLocaleTimeString();
+            logEl.innerHTML += `[${timestamp}] ${message}<br>`;
+            logEl.scrollTop = logEl.scrollHeight;
+        }
+        
+        // 基本イベントテスト
+        function testPageView() {
+            gtag('event', 'page_view', {
+                page_title: 'Test Page View',
+                page_location: window.location.href,
+                page_path: '/test'
+            });
+            log('✅ page_view イベントを送信しました');
+        }
+        
+        function testCustomEvent() {
+            gtag('event', 'test_custom_event', {
+                'event_category': 'test',
+                'event_label': 'manual_test',
+                'value': Math.floor(Math.random() * 100)
+            });
+            log('✅ test_custom_event を送信しました');
+        }
+        
+        function testUserEngagement() {
+            gtag('event', 'user_engagement', {
+                'engagement_time_msec': 10000
+            });
+            log('✅ user_engagement (10秒) を送信しました');
+        }
+        
+        // コンバージョンイベント
+        function testFormSubmit() {
+            gtag('event', 'form_submit', {
+                'event_category': 'conversion',
+                'event_label': 'test_form_submission',
+                'value': 1
+            });
+            log('🎯 form_submit コンバージョンを送信しました', 'conversion-log');
+        }
+        
+        function testDiagnosisRequest() {
+            gtag('event', 'diagnosis_request_completed', {
+                'event_category': 'conversion',
+                'event_label': 'test_diagnosis',
+                'value': 1
+            });
+            log('🎯 diagnosis_request_completed を送信しました', 'conversion-log');
+        }
+        
+        function testCTAClick() {
+            gtag('event', 'cta_click', {
+                'event_category': 'engagement',
+                'event_label': 'test_cta_button'
+            });
+            log('🎯 cta_click イベントを送信しました', 'conversion-log');
+        }
+        
+        // エンゲージメントイベント
+        function testScrollDepth(depth) {
+            gtag('event', 'scroll_depth', {
+                'event_category': 'engagement',
+                'event_label': depth + '%',
+                'value': depth
+            });
+            log(`📊 scroll_depth ${depth}% を送信しました`, 'engagement-log');
+        }
+        
+        function testTimeOnPage() {
+            gtag('event', 'time_on_page', {
+                'event_category': 'engagement',
+                'value': 30
+            });
+            log('⏱️ time_on_page 30秒 を送信しました', 'engagement-log');
+        }
+        
+        // A/Bテスト
+        function testABVariant(variant) {
+            localStorage.setItem('ab_variant', variant);
+            gtag('set', {'ab_variant': variant});
+            log(`🔬 A/Bテスト バリアント${variant} を設定しました`, 'ab-log');
+        }
+        
+        function testExperimentImpression() {
+            const variant = localStorage.getItem('ab_variant') || 'A';
+            gtag('event', 'experiment_impression', {
+                'event_category': 'ab_test',
+                'event_label': variant
+            });
+            log(`🔬 experiment_impression バリアント${variant} を送信しました`, 'ab-log');
+        }
+        
+        // フォーム関連
+        function trackFieldFocus(fieldName) {
+            gtag('event', 'form_field_focus', {
+                'event_category': 'form_engagement',
+                'event_label': fieldName
+            });
+            log(`📝 form_field_focus: ${fieldName}`, 'form-log');
+        }
+        
+        function trackFieldComplete(fieldName) {
+            const field = document.getElementById('test-' + fieldName);
+            if(field && field.value) {
+                gtag('event', 'form_field_complete', {
+                    'event_category': 'form_engagement',
+                    'event_label': fieldName
+                });
+                log(`✅ form_field_complete: ${fieldName}`, 'form-log');
+            }
+        }
+        
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            gtag('event', 'form_submit', {
+                'event_category': 'conversion',
+                'event_label': 'test_form',
+                'value': 1
+            });
+            log('🎉 フォーム送信イベントを送信しました', 'form-log');
+        }
+        
+        // デバッグ関数
+        function checkGtagStatus() {
+            const status = {
+                'gtag定義': typeof gtag === 'function' ? '✅' : '❌',
+                'dataLayer': Array.isArray(window.dataLayer) ? '✅' : '❌',
+                'dataLayerサイズ': window.dataLayer ? window.dataLayer.length : 0
+            };
+            log(`状態: ${JSON.stringify(status, null, 2)}`, 'debug-log');
+        }
+        
+        function viewDataLayer() {
+            if(window.dataLayer && window.dataLayer.length > 0) {
+                const recent = window.dataLayer.slice(-5);
+                log(`最新のdataLayer (最後5件):`, 'debug-log');
+                recent.forEach((item, i) => {
+                    log(`${i}: ${JSON.stringify(item).substring(0, 100)}...`, 'debug-log');
+                });
+            } else {
+                log('dataLayerが空です', 'debug-log');
+            }
+        }
+        
+        function clearLogs() {
+            document.querySelectorAll('.log').forEach(el => el.innerHTML = '');
+            log('ログをクリアしました', 'debug-log');
+        }
+        
+        // スクロールトラッキング（実際のイベント）
+        let scrollTracked = {};
+        window.addEventListener('scroll', function() {
+            const scrollPercent = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+            
+            [25, 50, 75, 90].forEach(threshold => {
+                if(scrollPercent >= threshold && !scrollTracked[threshold]) {
+                    scrollTracked[threshold] = true;
+                    gtag('event', 'scroll', {
+                        'event_category': 'engagement',
+                        'event_label': threshold + '%'
+                    });
+                    log(`🔄 実際のスクロール ${threshold}% を検出・送信`, 'engagement-log');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
