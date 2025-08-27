@@ -101,6 +101,17 @@
             color: var(--neutral-900);
         }
 
+        /* ヒーローのCTAに上下マージンを効かせる */
+        .hero .btn-primary{
+        display: inline-flex;        /* ← inlineだと上下marginが効きづらいので */
+        align-items: center;
+        gap: 8px;
+        width: 220px;
+        margin-top: 16px;
+        margin-bottom: 28px;         /* ここで下の余白を確保 */
+        }
+
+
         .text-accent {
             color: var(--primary);
             background: linear-gradient(135deg, var(--primary), var(--accent));
@@ -512,12 +523,12 @@
     </style>
     
     <!-- Google Analytics (GA4) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EXZY30BQYV"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
-        gtag('config', 'G-XXXXXXXXXX');
+        gtag('config', 'G-EXZY30BQYV');
     </script>
 </head>
 <body>
@@ -525,13 +536,17 @@
     <section class="hero">
         <div class="container">
             <div class="hero-badge">⚡ 3分で完了・その場で結果表示</div>
-            <h1 class="hero-title">
-                エンジニア組織<span class="text-accent">協働力診断</span>
-            </h1>
-            <p class="hero-subtitle">
-                技術力はあるのに、チームが機能しない。<br>
-                その原因を <strong>協働力・リーダーシップ・学習文化</strong> の3つの視点から診断します。
-            </p>
+                <h1 class="hero-title">
+                    エンジニア組織<span class="text-accent">協働力診断</span>
+                </h1>
+                <p class="hero-subtitle">
+                    技術力はあるのに、チームが機能しない。<br>
+                    その原因を <strong>協働力・リーダーシップ・学習文化</strong> の3つの視点から診断します。
+                </p>
+                <a id="cta-hero" class="btn-primary" href="#diagnosis"
+                    onclick="gtag('event','cta_click',{section:'hero',button_text:'無料で診断する'});">
+                    無料で診断する →
+                </a>
             
             <div class="pain-grid">
                 <div class="pain-card">
@@ -554,8 +569,8 @@
     </section>
 
     <!-- Diagnosis Section -->
-    <section class="diagnosis-section">
-        <div class="container">
+        <section class="diagnosis-section" id="diagnosis">
+            <div class="container">
             <h2 class="section-title">無料診断を開始する</h2>
             <p class="section-subtitle">5つの質問に答えるだけで、組織の課題が明確になります</p>
             
@@ -787,7 +802,8 @@
                 協働力・リーダーシップ・学習文化を育成する<br>
                 実践型研修プログラム「TheWaggle」
             </p>
-            <a href="https://www.thewaggle.co.jp/" class="cta-button" target="_blank">
+            <a href="https://www.thewaggle.co.jp/" class="cta-button" target="_blank"
+                onclick="gtag('event','cta_click',{section:'bottom',button_text:'サービス詳細を見る', link_url:this.href});">
                 サービス詳細を見る →
             </a>
         </div>
@@ -873,15 +889,20 @@
             fetch('https://formspree.io/f/myzdywrq', {
                 method: 'POST',
                 body: JSON.stringify({
-                    ...data,
-                    answers: answers,
-                    scores: scores,
-                    _subject: '【組織診断結果】' + data.company
+                ...data,
+                answers: answers,
+                scores: scores,
+                _subject: '【組織診断結果】' + data.company
                 }),
-                headers: {
-                    'Content-Type': 'application/json'
+                headers: { 'Content-Type': 'application/json' }
+            })
+            .then(() => {
+                if (typeof gtag !== 'undefined') {
+                gtag('event','lead_submit',{form:'email_capture'});
                 }
-            });
+            })
+            .catch(() => {/* エラーハンドリング任意 */});
+            
             
             // Show results
             showResults(scores);
